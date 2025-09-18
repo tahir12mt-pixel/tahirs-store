@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: tahirs-store-backend
+    env: node
+    plan: free
+    buildCommand: "cd backend && npm install"
+    startCommand: "cd backend && npm start"
+    branch: main
+  - type: web
+    name: tahirs-store-frontend
+    env: static
+    plan: free
+    buildCommand: "echo Building frontend && mkdir -p frontend/build && cp -R frontend/* frontend/build/"
+    staticPublishPath: frontend/build
+    branch: main
